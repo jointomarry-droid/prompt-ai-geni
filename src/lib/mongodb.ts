@@ -1,4 +1,4 @@
-import { MongoClient, type Db } from "mongodb";
+import { MongoClient, ServerApiVersion, type Db } from "mongodb";
 
 const MONGODB_URI = process.env.MONGODB_URI ?? "";
 const MONGODB_DB = process.env.MONGODB_DB ?? "promptgenie";
@@ -17,7 +17,13 @@ export async function connectToDatabase(): Promise<{ client: MongoClient; db: Db
     );
   }
 
-  const client = await MongoClient.connect(MONGODB_URI);
+  const client = await MongoClient.connect(MONGODB_URI, {
+    serverApi: {
+      version: ServerApiVersion.v1,
+      strict: true,
+      deprecationErrors: true,
+    },
+  });
   const db = client.db(MONGODB_DB);
 
   cachedClient = client;
