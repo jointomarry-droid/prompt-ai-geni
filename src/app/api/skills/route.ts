@@ -16,17 +16,11 @@ export async function GET() {
     const skills = await collection.find({}).sort({ createdAt: -1 }).toArray();
     return NextResponse.json({ skills });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unknown error";
-
-    if (message.includes("MONGODB_URI")) {
-      return NextResponse.json(
-        { skills: SEED_SKILLS, fallback: true },
-        { status: 200 }
-      );
-    }
-
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("MongoDB error, using seed data:", error);
+    return NextResponse.json(
+      { skills: SEED_SKILLS, fallback: true },
+      { status: 200 }
+    );
   }
 }
 
